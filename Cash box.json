@@ -1,0 +1,1045 @@
+{
+  "recipe": 1,
+  "name": "Cash box",
+  "size": 0.2,
+  "controls": [
+    {"name": "Length", "as": "L", "default": 0.3, "min": 0.2, "max": 0.6, "unit": "m"},
+    {"name": "Depth", "as": "W", "default": 0.2, "min": 0.13, "max": 0.4, "unit": "m", "about": "Front to back"},
+    {"name": "Height", "as": "H", "default": 0.13, "min": 0.095, "max": 0.3, "unit": "m", "about": "To the top of the lid"},
+    {"name": "Coin space", "as": "C", "default": 0.085, "min": 0.045, "max": 0.3, "unit": "m", "about": "How wide the small compartment is"},
+    {"name": "Lid open", "as": "A", "default": 0.0, "min": 0, "max": 4.18879, "unit": "rad", "about": "0 is closed. At 220 degrees the starting size rests on the table"},
+    {"name": "Locked", "as": "K", "default": 1.0, "min": 0, "max": 1, "unit": "share", "about": "1 is locked. Unlock it before opening the lid"},
+    {"name": "Painted", "as": "P", "default": 0, "min": 0, "max": 1, "about": "1 paints the outside"}
+  ],
+  "parts": {
+    "Wooden board": "wooden-board/Wooden board",
+    "Painted side": "painted-side/Painted side",
+    "Contact grime": "weathering/Weathering",
+    "Keyhole cutter": "metal-lock/Metal lock",
+    "Pocket cutter": "metal-lock/Metal lock",
+    "Metal hinge": "metal-hinge/Metal hinge",
+    "Nail rust": "weathering/Weathering",
+    "Metal lock": "metal-lock/Metal lock",
+    "Metal sheet": "metal-sheet/Metal sheet",
+    "Metal bar": "metal-bar/Metal bar",
+    "Metal fastener": "metal-fastener/Metal fastener",
+    "Metal key": "metal-key/Metal key"
+  },
+  "materials": {
+    "Indoor pine": "wood-pine-aged/Aged pine",
+    "Indoor pine end grain": "wood-pine-aged/Aged pine",
+    "Red paint": "paint-worn/Worn paint",
+    "Red paint end grain": "paint-worn/Worn paint",
+    "Forged iron": "forged-iron/Forged iron"
+  },
+  "collections": [
+    {"name": "Cash box, body ironwork"},
+    {"name": "Cash box, lid ironwork"},
+    {"name": "Cash box, body nails"},
+    {"name": "Cash box, lid nails"},
+    {"name": "Cash box key", "loose": true}
+  ],
+  "places": [{"name": "lid", "at": [0, "=W/2+0.004047", "=H+0.004047"], "turn": ["=-A", 0, 0]}],
+  "pieces": [
+    {
+      "name": "front",
+      "at": [0, "=-W/2+0.006", "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=L",
+        "Width": "=H-0.012-0.0005-0.01",
+        "Thickness": 0.012,
+        "Edge radius": 0.0013,
+        "Seed": 12,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Painted side",
+          "settings": {
+            "Painted": "=P",
+            "Wood": {"material": "Indoor pine"},
+            "End grain": {"material": "Indoor pine end grain"},
+            "Paint": {"material": "Red paint"},
+            "Paint on end grain": {"material": "Red paint end grain"}
+          }
+        },
+        {"cut": "keyhole cutter"},
+        {"cut": "staple cutter"},
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, body ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 20.4,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "back",
+      "at": [0, "=W/2-0.006", "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=L",
+        "Width": "=H-0.012-0.0005-0.01",
+        "Thickness": 0.012,
+        "Edge radius": 0.0013,
+        "Seed": 15,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Painted side",
+          "settings": {
+            "Painted": "=P",
+            "Wood": {"material": "Indoor pine"},
+            "End grain": {"material": "Indoor pine end grain"},
+            "Paint": {"material": "Red paint"},
+            "Paint on end grain": {"material": "Red paint end grain"}
+          }
+        },
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, body ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 25.5,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "left end",
+      "at": ["=-(L/2-0.006-0.0004)", 0, "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [0, -1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=W-0.024-0.0002",
+        "Width": "=H-0.012-0.0005-0.01-0.0006",
+        "Thickness": 0.012,
+        "Edge radius": 0.0013,
+        "Seed": 22,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Painted side",
+          "settings": {
+            "Painted": "=P",
+            "Wood": {"material": "Indoor pine"},
+            "End grain": {"material": "Indoor pine end grain"},
+            "Paint": {"material": "Red paint"},
+            "Paint on end grain": {"material": "Red paint end grain"}
+          }
+        },
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, body ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 37.4,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "right end",
+      "at": ["=L/2-0.006-0.0004", 0, "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=W-0.024-0.0002",
+        "Width": "=H-0.012-0.0005-0.01-0.0006",
+        "Thickness": 0.012,
+        "Edge radius": 0.0013,
+        "Seed": 24,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Painted side",
+          "settings": {
+            "Painted": "=P",
+            "Wood": {"material": "Indoor pine"},
+            "End grain": {"material": "Indoor pine end grain"},
+            "Paint": {"material": "Red paint"},
+            "Paint on end grain": {"material": "Red paint end grain"}
+          }
+        },
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, body ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 40.8,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "bottom",
+      "at": [0, 0, 0.005],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=L-0.001",
+        "Width": "=W-0.001",
+        "Thickness": 0.01,
+        "Edge radius": 0.0013,
+        "Seed": 31,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Painted side",
+          "settings": {
+            "Painted": "=P",
+            "Edges only": true,
+            "Wood": {"material": "Indoor pine"},
+            "End grain": {"material": "Indoor pine end grain"},
+            "Paint": {"material": "Red paint"},
+            "Paint on end grain": {"material": "Red paint end grain"}
+          }
+        },
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, body ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 52.7,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "divider",
+      "at": ["=L/2-0.012-C-0.0035", 0, "=0.01+(H-0.012-0.0005-0.01)*0.72/2"],
+      "x": [0, 1, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=W-0.024-0.0004",
+        "Width": "=(H-0.012-0.0005-0.01)*0.72",
+        "Thickness": 0.007,
+        "Edge radius": 0.001,
+        "Seed": 37,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, body ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 62.9,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "lid board",
+      "on": "lid",
+      "at": [0, "=-0.0035-(W/2+0.004047)", "=H-0.006-(H+0.004047)"],
+      "part": "Wooden board",
+      "settings": {"Length": "=L+0.008", "Width": "=W+0.007", "Thickness": 0.012, "Seed": 44, "Cracks": 0.12, "Warp": 0, "Tool marks": 0.3},
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Painted side",
+          "settings": {
+            "Painted": "=P",
+            "Wood": {"material": "Indoor pine"},
+            "End grain": {"material": "Indoor pine end grain"},
+            "Paint": {"material": "Red paint"},
+            "Paint on end grain": {"material": "Red paint end grain"}
+          }
+        },
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, lid ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 74.8,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "left batten",
+      "on": "lid",
+      "at": ["=-(L/2-0.012-0.018)", "=0-(W/2+0.004047)", "=H-0.012-0.004-(H+0.004047)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=W-0.024-0.03",
+        "Width": 0.02,
+        "Thickness": 0.008,
+        "Edge radius": 0.0012,
+        "Seed": 50,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, lid ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 85,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "right batten",
+      "on": "lid",
+      "at": ["=L/2-0.012-0.018", "=0-(W/2+0.004047)", "=H-0.012-0.004-(H+0.004047)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=W-0.024-0.03",
+        "Width": 0.02,
+        "Thickness": 0.008,
+        "Edge radius": 0.0012,
+        "Seed": 52,
+        "Edge wear": 0.35,
+        "Knocks": 0.35,
+        "Cracks": 0.12,
+        "Warp": 0,
+        "Tool marks": 0.3
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"},
+      "then": [
+        {
+          "part": "Contact grime",
+          "levels": ["Hero", "Standard"],
+          "settings": {
+            "Ironwork": {"collection": "Cash box, lid ironwork"},
+            "Up from": {"assembly": "itself"},
+            "Grime reach": 0.0013,
+            "Stain length": 0.007,
+            "Seed": 88.4,
+            "Edge dirt": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "keyhole cutter",
+      "at": [0, "=-W/2", "=H-0.012-0.034"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Keyhole cutter",
+      "settings": {"Keyhole width": 0.0075, "Keyhole height": 0.0175, "Slot width": 0.0034, "Depth": 0.03},
+      "materials": {"Material": "Indoor pine"},
+      "cutter": true
+    },
+    {
+      "name": "staple cutter",
+      "at": [0, "=-W/2+0.008+0.0004", "=H-0.012-0.0005"],
+      "part": "Pocket cutter",
+      "settings": {"Width": 0.024, "Height": 0.01, "Depth": 0.0165},
+      "materials": {"Material": "Indoor pine"},
+      "cutter": true
+    },
+    {
+      "name": "left hinge",
+      "collection": "Cash box, body ironwork",
+      "at": ["=-(L/2-0.06)", "=W/2+0.004047", "=H+0.004047"],
+      "x": [0, 0, 1],
+      "y": [1, 0, 0],
+      "part": "Metal hinge",
+      "settings": {
+        "Angle": "=A+1.570796",
+        "Width": 0.022,
+        "Thickness": 0.0018,
+        "Length 1": 0.048,
+        "End 1": "Rounded",
+        "Taper 1": 0.15,
+        "Holes 1": 2,
+        "Length 2": 0.06,
+        "End 2": "Rounded",
+        "Taper 2": 0.15,
+        "Holes 2": 2,
+        "Tip length": 0.012,
+        "Hole size": 0.0034,
+        "Hole margin": 0.009,
+        "Pin width": 0.0042,
+        "Seed": 2
+      },
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, body nails"}}}],
+      "splits": {"setting": "Angle", "on": "lid", "name": "lid half"}
+    },
+    {
+      "name": "right hinge",
+      "collection": "Cash box, body ironwork",
+      "at": ["=L/2-0.06", "=W/2+0.004047", "=H+0.004047"],
+      "x": [0, 0, 1],
+      "y": [1, 0, 0],
+      "part": "Metal hinge",
+      "settings": {
+        "Angle": "=A+1.570796",
+        "Width": 0.022,
+        "Thickness": 0.0018,
+        "Length 1": 0.048,
+        "End 1": "Rounded",
+        "Taper 1": 0.15,
+        "Holes 1": 2,
+        "Length 2": 0.06,
+        "End 2": "Rounded",
+        "Taper 2": 0.15,
+        "Holes 2": 2,
+        "Tip length": 0.012,
+        "Hole size": 0.0034,
+        "Hole margin": 0.009,
+        "Pin width": 0.0042,
+        "Seed": 4
+      },
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, body nails"}}}],
+      "splits": {"setting": "Angle", "on": "lid", "name": "lid half"}
+    },
+    {
+      "name": "lock plate",
+      "collection": "Cash box, body ironwork",
+      "at": [0, "=-W/2", "=H-0.012-0.034"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal lock",
+      "settings": {
+        "Height": 0.05,
+        "Width": 0.046,
+        "Thickness": 0.0016,
+        "Hole size": 0.0034,
+        "Hole margin": 0.0065,
+        "Keyhole position": -0.004,
+        "Keyhole width": 0.0075,
+        "Keyhole height": 0.0175,
+        "Slot width": 0.0034,
+        "Cover": false,
+        "Seed": 7
+      },
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, body nails"}}}]
+    },
+    {
+      "name": "lock cover, inside",
+      "collection": "Cash box, body ironwork",
+      "at": [0, "=-W/2+0.012+0.0001", "=H-0.012-0.0005-0.0245"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal sheet",
+      "settings": {"Length": 0.052, "Width": 0.048, "Thickness": 0.0014, "Holes": 2, "Hole rows": 2, "Hole size": 0.003, "Hole margin": 0.0055, "Seed": 8},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, body nails"}}}]
+    },
+    {
+      "name": "bolt",
+      "collection": "Cash box, body ironwork",
+      "at": ["=0.0125-K*0.0095", "=-W/2+0.008", "=H-0.012-0.0085"],
+      "part": "Metal bar",
+      "settings": {"Shape": "Straight", "Length": 0.013, "Bar width": 0.0026, "Seed": 5, "Unevenness": 0.2},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, body nails"}}}]
+    },
+    {
+      "name": "staple",
+      "collection": "Cash box, lid ironwork",
+      "on": "lid",
+      "at": [0, "=-W/2+0.008-(W/2+0.004047)", "=H-0.012+0.003-(H+0.004047)"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal bar",
+      "settings": {"Length": 0.0052, "Height": 0.0165, "Corner radius": 0.0022, "Bar width": 0.0019, "Seed": 6, "Unevenness": 0.2},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, lid nails"}}}]
+    },
+    {
+      "name": "staple plate",
+      "collection": "Cash box, lid ironwork",
+      "on": "lid",
+      "at": [0, "=-W/2+0.008-(W/2+0.004047)", "=H-0.012+0.0009-(H+0.004047)"],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal sheet",
+      "settings": {"Length": 0.044, "Width": 0.0085, "Thickness": 0.0011, "End 1": "Rounded", "End 2": "Rounded", "Tip length": 0.004, "Seed": 9},
+      "materials": {"Metal": "Forged iron"},
+      "then": [{"part": "Nail rust", "levels": ["Hero", "Standard"], "settings": {"Nails": {"collection": "Cash box, lid nails"}}}]
+    },
+    {
+      "name": "nail 1",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.006)", "=-W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*-0.36"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 2",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.006)", "=W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*-0.36"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 3",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.006)", "=-W/2", "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 4",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.006)", "=W/2", "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 5",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.006)", "=-W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*0.36"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 6",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.006)", "=W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*0.36"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 7",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.006", "=-W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*-0.36"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 8",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.006", "=W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*-0.36"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 9",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.006", "=-W/2", "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 10",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.006", "=W/2", "=0.01+(H-0.012-0.0005-0.01)/2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 11",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.006", "=-W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*0.36"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 12",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.006", "=W/2", "=0.01+(H-0.012-0.0005-0.01)/2+(H-0.012-0.0005-0.01)*0.36"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 13",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.02)", "=-(W/2-0.006)", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 14",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.02)", "=W/2-0.006", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 15",
+      "collection": "Cash box, body nails",
+      "at": ["=(L/2-0.02)*-0.333333", "=-(W/2-0.006)", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 16",
+      "collection": "Cash box, body nails",
+      "at": ["=(L/2-0.02)*-0.333333", "=W/2-0.006", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 17",
+      "collection": "Cash box, body nails",
+      "at": ["=(L/2-0.02)*0.333333", "=-(W/2-0.006)", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 18",
+      "collection": "Cash box, body nails",
+      "at": ["=(L/2-0.02)*0.333333", "=W/2-0.006", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 19",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.02", "=-(W/2-0.006)", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 20",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.02", "=W/2-0.006", 0.0018],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.0004},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 21",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.012-C-0.0035", "=-(W/2)", "=0.01+(H-0.012-0.0005-0.01)*0.72*0.25"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 22",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.012-C-0.0035", "=-(W/2)", "=0.01+(H-0.012-0.0005-0.01)*0.72*0.75"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 23",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.012-C-0.0035", "=W/2", "=0.01+(H-0.012-0.0005-0.01)*0.72*0.25"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 24",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.012-C-0.0035", "=W/2", "=0.01+(H-0.012-0.0005-0.01)*0.72*0.75"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.02, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 31",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.06)", "=W/2+0.0018", "=H+0.004047-0.011747"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 32",
+      "collection": "Cash box, body nails",
+      "at": ["=-(L/2-0.06)", "=W/2+0.0018", "=H+0.004047-0.039"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 35",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.06", "=W/2+0.0018", "=H+0.004047-0.011747"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 36",
+      "collection": "Cash box, body nails",
+      "at": ["=L/2-0.06", "=W/2+0.0018", "=H+0.004047-0.039"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 39",
+      "collection": "Cash box, body nails",
+      "at": [-0.0165, "=-W/2-0.0016", "=H-0.012-0.034+0.004+-0.0185"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 40",
+      "collection": "Cash box, body nails",
+      "at": [-0.0165, "=-W/2-0.0016", "=H-0.012-0.034+0.004+0.0185"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 41",
+      "collection": "Cash box, body nails",
+      "at": [0.0165, "=-W/2-0.0016", "=H-0.012-0.034+0.004+-0.0185"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 42",
+      "collection": "Cash box, body nails",
+      "at": [0.0165, "=-W/2-0.0016", "=H-0.012-0.034+0.004+0.0185"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 43",
+      "collection": "Cash box, body nails",
+      "at": [-0.0205, "=-W/2+0.012+0.0015", "=H-0.012-0.0005-0.0245+-0.0185"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.008, "Shaft width": 0.0019, "Size 1": 0.005, "Height 1": 0.001, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 44",
+      "collection": "Cash box, body nails",
+      "at": [-0.0205, "=-W/2+0.012+0.0015", "=H-0.012-0.0005-0.0245+0.0185"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.008, "Shaft width": 0.0019, "Size 1": 0.005, "Height 1": 0.001, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 45",
+      "collection": "Cash box, body nails",
+      "at": [0.0205, "=-W/2+0.012+0.0015", "=H-0.012-0.0005-0.0245+-0.0185"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.008, "Shaft width": 0.0019, "Size 1": 0.005, "Height 1": 0.001},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 46",
+      "collection": "Cash box, body nails",
+      "at": [0.0205, "=-W/2+0.012+0.0015", "=H-0.012-0.0005-0.0245+0.0185"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.008, "Shaft width": 0.0019, "Size 1": 0.005, "Height 1": 0.001, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 25",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=-(L/2-0.012-0.018)", "=(W-0.024)*-0.38-(W/2+0.004047)", "=H-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.017, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 26",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=-(L/2-0.012-0.018)", "=0-(W/2+0.004047)", "=H-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.017, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 2},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 27",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=-(L/2-0.012-0.018)", "=(W-0.024)*0.38-(W/2+0.004047)", "=H-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.017, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 28",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=L/2-0.012-0.018", "=(W-0.024)*-0.38-(W/2+0.004047)", "=H-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.017, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 29",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=L/2-0.012-0.018", "=0-(W/2+0.004047)", "=H-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.017, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 30",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=L/2-0.012-0.018", "=(W-0.024)*0.38-(W/2+0.004047)", "=H-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.017, "Shaft width": 0.0019, "Size 1": 0.0052, "Height 1": 0.001},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 33",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=-(L/2-0.06)", "=W/2+0.004047-0.011747-(W/2+0.004047)", "=H+0.0018-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 34",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=-(L/2-0.06)", "=W/2+0.004047-0.051-(W/2+0.004047)", "=H+0.0018-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 5},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 37",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=L/2-0.06", "=W/2+0.004047-0.011747-(W/2+0.004047)", "=H+0.0018-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 38",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": ["=L/2-0.06", "=W/2+0.004047-0.051-(W/2+0.004047)", "=H+0.0018-(H+0.004047)"],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.011, "Shaft width": 0.0019, "Size 1": 0.0062, "Height 1": 0.0014, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 47",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": [-0.0155, "=-W/2+0.008-(W/2+0.004047)", "=H-0.012-0.0002-(H+0.004047)"],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.007, "Shaft width": 0.0019, "Size 1": 0.004, "Height 1": 0.0003, "Seed": 3},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "nail 48",
+      "collection": "Cash box, lid nails",
+      "on": "lid",
+      "at": [0.0155, "=-W/2+0.008-(W/2+0.004047)", "=H-0.012-0.0002-(H+0.004047)"],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {"Length": 0.007, "Shaft width": 0.0019, "Size 1": 0.004, "Height 1": 0.0003, "Seed": 4},
+      "materials": {"Metal": "Forged iron"}
+    },
+    {
+      "name": "Cash box key",
+      "full_name": "Cash box key",
+      "collection": "Cash box key",
+      "at": [0.06, -0.17, 0.0044],
+      "turn": [0, 0, 0.35],
+      "part": "Metal key",
+      "settings": {
+        "Length": 0.062,
+        "Reach": 0.021,
+        "Keyhole width": 0.0075,
+        "Keyhole height": 0.0175,
+        "Slot width": 0.0034,
+        "Bow length": 0.017,
+        "Bow width": 0.021,
+        "Bow thickness": 0.0034,
+        "Collars": 1,
+        "Bit length": 0.0095,
+        "Notches": 1,
+        "Notch depth": 0.0035,
+        "Seed": 2
+      },
+      "materials": {"Metal": "Forged iron"}
+    }
+  ],
+  "ready_made": [
+    {"name": "Cash box"},
+    {"name": "Cash box painted", "settings": {"Painted": 1}}
+  ]
+}

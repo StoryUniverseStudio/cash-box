@@ -20,23 +20,13 @@ git clone https://github.com/StoryUniverseStudio/cash-box
 python3 asset-format/asset_tool.py fetch cash-box
 ```
 
-Then append the **Cash box** collection from the file you need, and **Cash box key** if you want the key:
-
-| File | For | Faces |
-|---|---|---|
-| `Cash box - Hero.blend` | Close-ups | 1,172,261 |
-| `Cash box - Standard.blend` | Normal shots | 39,531 |
-| `Cash box - Background.blend` | Filling a scene | 4,025 |
-| `Cash box painted - Hero.blend`, and Standard and Background | The same, painted red outside | The same |
-| `Cash box.blend` | Changing the size | |
-
-**Keep the painted files beside the plain ones.** The plain ones use their shapes, with other materials.
+Then link or append the **Cash box** collection from `Cash box.blend`, and **Cash box key** if you want the key. It has no scripts inside.
 
 It's 30 cm wide, 20 cm deep and 13 cm tall. Move or turn it with its empty, which is at table level. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ## Opening it
 
-**In the ready-made files,** slide the bolt 9.5 mm along X, then turn the **Cash box, lid** empty on X. At -220 degrees the lid rests on the table behind. Nothing holds it halfway, so between about 90 and 220 degrees a real one would fall back.
+**In a ready-made version,** slide the bolt 9.5 mm along X, then turn the **Cash box, lid** empty on X. At -220 degrees the lid rests on the table behind. Nothing holds it halfway, so between about 90 and 220 degrees a real one would fall back.
 
 **In `Cash box.blend`,** use the settings below.
 
@@ -58,7 +48,7 @@ Open `Cash box.blend`, select the **Cash box** empty and change its custom prope
 | Shown | 0 hides the whole box | 0 or 1 |
 
 - **Boards keep their thickness** at every size, and so does the ironwork.
-- **For another colour,** change `COLOUR` in `source/cash_box.py` to Green, Black or Yellow, and rebuild.
+- **For another colour,** change `Red paint` and `Red paint end grain` under `materials` in the recipe to another paint from [Worn paint](https://github.com/StoryUniverseStudio/paint-worn), and rebuild.
 - **Each board, nail and fitting has its own settings** in its modifiers.
 
 ![Close-up of the painted box at Hero detail](images/close-up.jpg)
@@ -72,7 +62,7 @@ It's a plain working box, meant for the late 1700s and 1800s: boards nailed toge
 | Part | Repository |
 |---|---|
 | Boards | [Wooden board](https://github.com/StoryUniverseStudio/wooden-board) and [Aged pine](https://github.com/StoryUniverseStudio/wood-pine-aged) |
-| Paint | [Worn paint](https://github.com/StoryUniverseStudio/paint-worn), over [Pine wood](https://github.com/StoryUniverseStudio/wood-pine) |
+| Paint | [Worn paint](https://github.com/StoryUniverseStudio/paint-worn), over [Pine wood](https://github.com/StoryUniverseStudio/wood-pine), put on by [Painted side](https://github.com/StoryUniverseStudio/painted-side) |
 | Nails | [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) |
 | Hinges | [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge) |
 | Lock and key | [Metal lock](https://github.com/StoryUniverseStudio/metal-lock) and [Metal key](https://github.com/StoryUniverseStudio/metal-key) |
@@ -84,11 +74,26 @@ The table in the pictures is also [Wooden board](https://github.com/StoryUnivers
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch cash-box --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. It's described in one file, `Cash box.json`, which lists the settings, the parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch cash-box --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "cash-box/Cash box.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Cash box:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | 1,172,261 |
+| Standard | Normal shots | 39,531 |
+| Background | Filling a scene | 4,025 |
+
+**Cash box painted** is the same box, painted red outside: `--make "Cash box painted:Standard"`.
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -110,7 +115,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are from ambientCG, as credited above.
 
@@ -120,5 +125,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Cash box.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.1.0. It looks and works the same
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version
