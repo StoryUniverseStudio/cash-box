@@ -44,7 +44,7 @@ Open `Cash box.blend`, select the **Cash box** empty and change its custom prope
 | Coin space | Width of the small compartment. Keep it well under the length | 4.5 to 30 cm |
 | Lid open | 0 is closed. At 220 degrees the starting size rests on the table | 0 to 240 degrees |
 | Locked | 1 is locked. Unlock it before opening the lid | 0 to 1 |
-| Painted | 1 paints the outside | 0 or 1 |
+| Painted | Paints the outside | 0 off, 1 on |
 | Shown | 0 hides the whole box | 0 or 1 |
 
 - **Boards keep their thickness** at every size, and so does the ironwork.
@@ -125,6 +125,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Cash box.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.1.0. It looks and works the same
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version

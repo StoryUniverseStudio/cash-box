@@ -18,7 +18,7 @@ An assembly of 67 separate objects that follow one control object. It holds no s
 - **Collections:** `Cash box`, with body and lid ironwork and nails inside it, and `Cash box key`.
 - **Lid:** everything on it is a child of the empty `Cash box, lid`, which turns on X. Negative is open. The lid itself is `Cash box, lid board`.
 - **Hinges** are split in ready-made versions, so that `, lid half` can follow the lid.
-- **Bolt:** in a ready-made version, add .0095 to the X of `Cash box, bolt` to unlock it.
+- **Bolt:** in a ready-made version, slide `Cash box, bolt` to unlock it. Its `motion` property says which way and how far, and the one on `Cash box, lid` gives the lid's limits.
 - **Key:** it matches the keyhole. To put it in, use the lock plate's matrix, turned 90 degrees around Y.
 - **Inside:** the floor is at .010. The coin compartment is on the right.
 
