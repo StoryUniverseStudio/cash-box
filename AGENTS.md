@@ -31,7 +31,7 @@ bpy.context.view_layer.update()
 ```
 
 - **Call `update_tag()`** after setting values from a script, or nothing moves.
-- **Keep the folders** listed under `open` in `asset.json` beside this one, or it has no materials.
+- **Keep the folders** listed under `open` in `asset.json` beside this one, or its parts and materials are missing.
 - Units are metres, and angles are radians.
 
 ## What to rely on
@@ -46,6 +46,9 @@ bpy.context.view_layer.update()
 
 ## Known traps
 
+- **Everything is linked, not copied.** To change a part, change its own repository. Then rebuild here, because the painted ready-made files hold finished shapes.
+- **The plain ready-made files link to the painted ones,** and hold no shapes. The build makes the painted ones first. Materials are set on the objects, not the meshes.
+- **To use it inside something else,** link its collection and make a library override, with `collection.override_hierarchy_create(scene, view_layer, do_fully_editable=True)`. Changed settings are then kept. To hide it, set or drive **Shown** on its control object. Drivers added to its other pieces are lost when the file is saved.
 - **Nothing stops impossible positions.** The lid opens while locked, and at other sizes it can go through the table at 220 degrees.
 - **Dirt looks at the ironwork collections,** so keep new ironwork in the right one.
 - **Painted faces are chosen by each board's own +Z,** which has to point outwards.

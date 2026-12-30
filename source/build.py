@@ -37,9 +37,9 @@ def materials(level):   # linked, so the pictures are only stored once
 
 def groups():
     got = {}
-    for path, names in model.GROUPS.items(): got |= load(path, 'node_groups', names, False)
+    for path, names in model.GROUPS.items(): got |= load(path, 'node_groups', names, True)   # linked, so a part is only stored once
     for own in model.own_groups() if hasattr(model, 'own_groups') else (): got[own.name] = own
-    [g.asset_clear() for g in got.values() if g.asset_data]; return got
+    return got
 
 
 def modifier(o, group, **k):
@@ -87,6 +87,7 @@ def assemble(s, level, m, g, adjustable=False, painted=False):
         if 'cutter' not in p['group']: k['Detail'] = level if not fixed or level == 'Background' else fixed
         modifier(o, g[p['group']], **k, **{a: m[b] for a, b in p['mat'].items()}); [modifier(o, g[e], **{b: painted if b == 'Painted' and not adjustable else m[c] if isinstance(c, str) else c for b, c in w.items()}) for e, w in p.get('then', ())]; shared[o.name] = None if p.get('cut') or p.get('then') else (p['group'], str(sorted(k.items())), str(p['mat']))
         if 'cutter' in p['group']: o.hide_render = True; o.display_type = 'WIRE'; o.hide_set(True)
+        elif adjustable: [live.drive(o, a, -1, 1 - live.SHOWN, mid) for a in ('hide_render', 'hide_viewport')]
     for p in model.pieces():   # the holes go right through the wood, and then dirt collects round the iron
         o = bpy.data.objects[f'{NAME}, {p["name"]}']; part = 'lid ' if p.get('on') == 'lid' else 'body '
         for c in p.get('cut', ()): b = o.modifiers.new(c.capitalize(), 'BOOLEAN'); b.object = bpy.data.objects[f'{NAME}, {c}']; b.solver = 'EXACT'; b.material_mode = 'TRANSFER'
@@ -113,6 +114,12 @@ def halves(o, setting, other):   # in the ready-made files, half of each hinge f
     n = bpy.data.objects.new(o.name + ', lid half', parts[1]); o.users_collection[0].objects.link(n); at = o.matrix_world.copy(); n.parent = other; n.matrix_local = other.matrix_world.inverted() @ at; return parts[0]
 
 
+def reuse(me, group, level, painted):   # links to the same shape if a part's repository or the painted box has it
+    files = [os.path.join(OUT, f'{NAME} painted - {level}.blend')] * (not painted) + [os.path.join(BESIDE, f'{path} - {level}.blend') for path, names in model.GROUPS.items() if group in names]; got = live.twin(me, files)
+    if not got: return me, None
+    bpy.data.meshes.remove(me); return got
+
+
 def save(name): bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), compress=True, relative_remap=True)
 
 
@@ -120,14 +127,15 @@ def tidy(): [bpy.data.materials.remove(x) for x in list(bpy.data.materials) if n
 
 
 if 'Master' in os.environ.get('LEVELS', 'Master'): s = fresh(); col, _ = assemble(s, 'Standard', materials('Standard'), groups(), True); col.asset_mark(); bpy.data.collections[f'{NAME} key'].asset_mark(); bpy.context.view_layer.update(); wrong = [o.name for o in bpy.data.objects if o.animation_data for f in o.animation_data.drivers if not f.driver.is_valid or not f.driver.is_simple_expression]; sys.exit(f'Broken controls: {wrong}') if wrong else None; tidy(); save(NAME); print('BUILT', NAME, len(col.objects), 'objects')   # every piece keeps its own settings
-for painted, level in [(p, v) for p in (False, True) for v in ('Hero', 'Standard', 'Background')]:   # the light ones: fixed shapes
+for painted, level in [(p, v) for p in (True, False) for v in ('Hero', 'Standard', 'Background')]:   # the light ones: fixed shapes. The painted box comes first, because the plain one links to its shapes
     if level not in os.environ.get('LEVELS', 'Hero Standard Background'): continue
     s = fresh(); col, shared = assemble(s, level, materials(level), groups(), painted=painted); bpy.context.view_layer.update(); made = {}; swaps = []; key = bpy.data.collections[f'{NAME} key']; split = {f'{NAME}, {p["name"]}': p['split'] for p in model.pieces() if p.get('split')}; everything = lambda: [*col.all_objects, *key.objects]
     for o in [o for o in everything() if o.type == 'MESH' and o.modifiers and o.display_type != 'WIRE']:   # identical pieces, such as nails, share one mesh
         same = shared[o.name] or o.name
-        if same not in made: made[same] = halves(o, *split[o.name][1:], bpy.data.objects[f'{NAME}, {split[o.name][0]}']) if o.name in split else bake(o)
+        if same not in made: made[same] = reuse(halves(o, *split[o.name][1:], bpy.data.objects[f'{NAME}, {split[o.name][0]}']) if o.name in split else bake(o), o.modifiers[0].node_group.name, level, painted)
         swaps.append((o, made[same]))
-    for o, me in swaps: old = o.data; o.modifiers.clear(); o.data = me; bpy.data.meshes.remove(old) if not old.users else None
+    for o, (me, own) in swaps: old = o.data; o.modifiers.clear(); live.wear_mesh(o, me, own); bpy.data.meshes.remove(old) if not old.users else None
+    for o in [o for o in everything() if o.name.endswith(', lid half')]: half = o.data; o.data = bpy.data.meshes.new('unused'); live.wear_mesh(o, *reuse(half, 'Metal hinge', level, painted))   # removing a shape would remove what uses it
     [bpy.data.objects.remove(o) for o in [o for o in everything() if o.display_type == 'WIRE' and o.type == 'MESH']]
     for x in [x for x in bpy.data.node_groups if not x.library]: bpy.data.node_groups.remove(x)
-    tidy(); bpy.data.orphans_purge(do_recursive=True); col.asset_mark(); key.asset_mark(); mesh = [o for o in everything() if o.type == 'MESH']; print('BUILT', level, NAME, 'painted' * painted, '|', len(mesh), 'pieces,', len({o.data.name for o in mesh}), 'different shapes,', sum(len(d.polygons) for d in {o.data for o in mesh}), 'faces stored,', sum(len(o.data.polygons) for o in mesh), 'shown'); save(f'{NAME}{" painted" * painted} - {level}')
+    tidy(); live.drop_unused(); col.asset_mark(); key.asset_mark(); mesh = [o for o in everything() if o.type == 'MESH']; print('BUILT', level, NAME, 'painted' * painted, '|', len(mesh), 'pieces,', len({o.data.name for o in mesh}), 'different shapes,', sum(len(d.polygons) for d in {o.data for o in mesh}), 'faces,', len({o.data for o in mesh if not o.data.library}), 'shapes stored here'); save(f'{NAME}{" painted" * painted} - {level}')

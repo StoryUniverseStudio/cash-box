@@ -12,7 +12,7 @@ A small nailed pine cash box for Blender, with a working lid, lock and key, bare
 
 ## Quick start
 
-The materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+The parts and materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
 
 ```
 git clone https://github.com/StoryUniverseStudio/asset-format
@@ -29,6 +29,8 @@ Then append the **Cash box** collection from the file you need, and **Cash box k
 | `Cash box - Background.blend` | Filling a scene | 4,025 |
 | `Cash box painted - Hero.blend`, and Standard and Background | The same, painted red outside | The same |
 | `Cash box.blend` | Changing the size | |
+
+**Keep the painted files beside the plain ones.** The plain ones use their shapes, with other materials.
 
 It's 30 cm wide, 20 cm deep and 13 cm tall. Move or turn it with its empty, which is at table level. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -53,6 +55,7 @@ Open `Cash box.blend`, select the **Cash box** empty and change its custom prope
 | Lid open | 0 is closed. At 220 degrees the starting size rests on the table | 0 to 240 degrees |
 | Locked | 1 is locked. Unlock it before opening the lid | 0 to 1 |
 | Painted | 1 paints the outside | 0 or 1 |
+| Shown | 0 hides the whole box | 0 or 1 |
 
 - **Boards keep their thickness** at every size, and so does the ironwork.
 - **For another colour,** change `COLOUR` in `source/cash_box.py` to Green, Black or Yellow, and rebuild.
@@ -117,4 +120,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version
